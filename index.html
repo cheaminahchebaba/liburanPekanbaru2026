@@ -103,6 +103,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rl:last-child{border-bottom:0}
 .rl b{font-size:14px;color:var(--mute);font-weight:600}
 .rl.mine{background:var(--soft);border-radius:8px;padding:8px 10px}
+.calc{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px 12px;margin:4px 0 12px}
+.calc .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.calc .ch span{font-size:13.5px;color:var(--yel);font-weight:600;white-space:nowrap}
+.calc .mute{color:#c9d6f2;font-size:13px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.cf{display:flex;align-items:center;background:#fff;border-radius:10px;padding:0 10px;min-height:48px}
+.cf span{font:700 15px Poppins,sans-serif;color:var(--navy);margin-right:6px}
+.cf input{border:0;outline:0;font:600 18px Inter,sans-serif;color:#0f1b3d;width:100%;background:none;padding:10px 0;text-align:right}
+.cf:focus-within{outline:3px solid var(--yel)}
+.sw{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qk button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:20px;padding:6px 11px;font-size:13.5px;min-height:34px}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
 .kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
 </style>
@@ -113,6 +125,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <ul id="list" class="list"></ul>
   </div>
   <div id="me"></div>
+  <section class="calc" aria-labelledby="calcH">
+    <div class="ch"><h3 id="calcH">Kalkulator tukaran</h3><span>Rp1 juta = RM230</span></div>
+    <div class="cr">
+      <label class="cf" for="cRM"><span>RM</span><input id="cRM" type="text" inputmode="decimal" value="230" autocomplete="off"></label>
+      <button type="button" id="cSwap" class="sw" aria-label="Tukar arah">⇄</button>
+      <label class="cf" for="cRP"><span>Rp</span><input id="cRP" type="text" inputmode="numeric" value="1,000,000" autocomplete="off"></label>
+    </div>
+    <div class="qk" id="cQk"></div>
+    <p class="mute" style="margin:6px 0 0">Anggaran sahaja. Kadar sebenar di pengurup wang berbeza sedikit.</p>
+  </section>
   <h2>Maklumat penting</h2>
   <div class="card"><dl class="kv">
     <dt>Berkumpul</dt><dd>18 Dis, <b class="nw">04:15</b> · Balai Berlepas, Aras 3 klia2 (berhampiran kaunter AirAsia)</dd>
@@ -121,8 +143,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <dt>Bas</dt><dd>2 unit bas sederhana</dd>
     <dt>Waktu</dt><dd>Pekanbaru (WIB) <b>1 jam lewat</b> daripada Malaysia</dd>
   </dl></div>
-  <h2>Pasangan bilik</h2>
-  <details class="acc"><summary>Senarai semua bilik (21 kumpulan)</summary><div class="in" id="rooms"></div></details>
   <p class="mute" id="stamp">Memuatkan data terkini…</p>
   <p class="mute">Tempat duduk "Belum" bermaksud daftar masuk belum dibuat untuk penerbangan itu. Semak nombor pasport dan kod tempahan anda. Jika ada kesilapan, maklumkan segera kepada narahubung.</p>
 </section>
@@ -233,13 +253,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <li>Lekat tag nama pada semua beg. Simpan keratan tag bagasi.</li>
     <li>Cecair dalam beg kabin maksimum 100 ml sebekas. Power bank dalam beg kabin sahaja.</li>
   </ul></div></details>
+  <details class="acc"><summary>Pasangan bilik (21 kumpulan)</summary><div class="in" id="rooms"></div></details>
   <details class="acc"><summary>Wang &amp; tukaran</summary><div class="in"><ul>
-    <li>Kadar pengurup wang 3 Dis: <b class="nw">Rp1 juta ≈ RM228</b>. Kadar berubah setiap hari.</li>
+    <li>Kadar anggaran: <b class="nw">Rp1 juta ≈ RM230</b>. Gunakan kalkulator di tab <b>Saya</b>.</li>
     <li>Kurang daripada <b>Rp100 juta</b> seorang tidak perlu diisytiharkan di Indonesia.</li>
     <li>Minta not kecil (Rp10,000–Rp50,000) untuk tiket, sumbangan dan pasar.</li>
     <li>Bawa kad debit/kredit yang boleh digunakan di luar negara sebagai sandaran.</li>
   </ul>
-  <p style="margin:8px 0 4px"><label for="rm" style="font-weight:600">Kira: RM</label> <input id="rm" type="number" inputmode="decimal" value="500" min="0" style="width:7em;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"> = <b id="rp" class="nw"></b></p></div></details>
+</div></details>
   <details class="acc"><summary>Pulang · Rabu, 23 Dis</summary><div class="in"><ul>
     <li>AK428 berlepas <b>16:00 WIB</b>, tiba KLIA T2 <b>17:50</b> waktu Malaysia.</li>
     <li>Kaunter daftar masuk tutup <b>15:00 WIB</b>. Rombongan perlu tiba di lapangan terbang sebelum <b>13:00 WIB</b>.</li>
@@ -406,10 +427,19 @@ const D=[
 ];
 document.getElementById('days').innerHTML=D.map(([h,d,th,l])=>`<article class="day"><header><b>${h}</b><span>${d} · ${th}</span></header><ul>${l.map(x=>x[0]==='*'?`<li class="hl">${x.slice(1)}</li>`:`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
-/* PANDUAN calc */
-const rm=document.getElementById('rm'),rp=document.getElementById('rp');
-const calc=()=>{const v=parseFloat(rm.value)||0;rp.textContent='Rp'+Math.round(v/228*1e6).toLocaleString('id-ID')};
-rm.addEventListener('input',calc);calc();
+/* CALC */
+const RATE=230/1e6;
+const cRM=document.getElementById('cRM'),cRP=document.getElementById('cRP');
+const num=v=>parseFloat(String(v).replace(/[^\d.]/g,''))||0;
+const fRP=v=>Math.round(v).toLocaleString('en-US');
+const fRM=v=>{const r=Math.round(v*100)/100;return r.toLocaleString('en-US',{minimumFractionDigits:r%1?2:0,maximumFractionDigits:2})};
+cRM.addEventListener('input',()=>{cRP.value=fRP(num(cRM.value)/RATE)});
+cRP.addEventListener('input',()=>{const d=String(cRP.value).replace(/[^\d]/g,'');cRP.value=d?fRP(+d):'';cRM.value=fRM(num(d)*RATE)});
+cRM.addEventListener('blur',()=>{if(cRM.value)cRM.value=fRM(num(cRM.value))});
+const QK=[10000,50000,100000,500000,1000000];
+document.getElementById('cQk').innerHTML=QK.map(v=>`<button type="button" data-v="${v}">Rp${v>=1e6?v/1e6+' juta':(v/1000)+' ribu'}</button>`).join('');
+document.getElementById('cQk').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;cRP.value=fRP(+b.dataset.v);cRM.value=fRM(+b.dataset.v*RATE)});
+document.getElementById('cSwap').addEventListener('click',()=>{const f=document.activeElement===cRM?cRP:cRM;f.focus();f.select()});
 
 /* HUBUNGI */
 const C=[['SN','Cikgu Siti Nabilah','+60 13-710 7579','60137107579'],['NF','Nabil Hafizi','+60 11-2806 4019','601128064019'],['NK','Nabil Hakimi','+60 13-844 7579','60138447579']];
